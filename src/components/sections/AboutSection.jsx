@@ -1,17 +1,33 @@
-import { Lightbulb, Network, ShieldCheck } from 'lucide-react'
+import { Lightbulb, Network, Wrench } from 'lucide-react'
 
 const values = [
-  { icon: Lightbulb, title: 'Innovación aplicada', text: 'Diseñamos soluciones enfocadas en necesidades concretas.' },
-  { icon: Network, title: 'Visión integral', text: 'Conectamos distintas disciplinas de ingeniería y tecnología.' },
-  { icon: ShieldCheck, title: 'Enfoque funcional', text: 'Buscamos soluciones claras, útiles y adaptables a cada proyecto.' }
+  { icon: Lightbulb, title: 'Ideas que se desarrollan', text: 'Convertimos necesidades en propuestas técnicas y funcionales.' },
+  { icon: Network, title: 'Conocimiento integrado', text: 'Unimos distintas áreas de ingeniería para resolver problemas.' },
+  { icon: Wrench, title: 'Soluciones prácticas', text: 'Trabajamos con herramientas y tecnologías aplicadas a cada proyecto.' }
 ]
 
 export default function AboutSection() {
   return (
     <section className="section about-section" id="empresa">
-      <div className="container">
-        <div className="about-intro"><span className="eyebrow">SOBRE VOLTLOGIC</span><h2>La tecnología funciona mejor<br />cuando todo <span>se conecta.</span></h2><p>VoltLogic S.A. de C.V. reúne distintas áreas de conocimiento para ofrecer productos y servicios de ingeniería, electrónica y computación.</p></div>
-        <div className="values-grid">{values.map(({ icon: Icon, title, text }) => <div className="value-item" key={title}><Icon size={24} /><h3>{title}</h3><p>{text}</p></div>)}</div>
+      <div className="about-inner">
+        <div className="about-title">
+          <span className="eyebrow">QUIÉNES SOMOS</span>
+          <h2>INGENIERÍA CON<br /><span>VISIÓN INTEGRAL.</span></h2>
+        </div>
+        <div className="about-copy">
+          <p>VoltLogic S.A. de C.V. es una empresa enfocada en ofrecer productos y servicios que combinan ingeniería eléctrica, electrónica y computación.</p>
+          <p>Nuestro objetivo es desarrollar alternativas útiles para estudiantes, profesionales, negocios y organizaciones que buscan soluciones tecnológicas.</p>
+        </div>
+        <div className="values-grid">
+          {values.map(({ icon: Icon, title, text }, i) => (
+            <div className="value-item" key={title}>
+              <span className="value-number">0{i + 1}</span>
+              <Icon size={25} />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   )

@@ -1,1 +1,45 @@
-.auth-page,.account-page{min-height:70vh;padding:70px 0;background:radial-gradient(ellipse at 50% 15%,rgba(40,103,118,.16),transparent 50%)}.auth-card{width:min(460px,calc(100% - 34px));margin:0 auto;padding:34px;border:1px solid var(--line);border-radius:14px;background:rgba(17,28,45,.92);box-shadow:0 25px 80px rgba(0,0,0,.22)}.back-link{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.82rem;margin-bottom:30px}.back-link:hover{color:var(--cyan)}.auth-logo{width:50px;height:50px;border-radius:12px;display:grid;place-items:center;background:rgba(69,214,208,.1);color:var(--cyan);margin-bottom:23px}.auth-card h1{font-size:1.8rem;margin:10px 0}.auth-description{font-size:.88rem;margin:0 0 25px}.auth-form{display:flex;flex-direction:column;gap:10px}.auth-form label{font-size:.8rem;color:#d8e1ec;font-weight:600;margin-top:7px}.input-wrap{height:46px;display:flex;align-items:center;gap:10px;padding:0 13px;border:1px solid var(--line);border-radius:7px;background:#0b1523;color:#8194aa}.input-wrap:focus-within{border-color:var(--cyan)}.input-wrap input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:.86rem}.input-wrap input::placeholder{color:#63748a}.auth-submit{width:100%;margin-top:12px}.form-error{font-size:.78rem;color:#ff9b9b;margin:0}.auth-divider{display:flex;align-items:center;gap:12px;color:#73849a;font-size:.72rem;margin:23px 0}.auth-divider:before,.auth-divider:after{content:'';height:1px;background:var(--line);flex:1}.guest-button{width:100%}.auth-disclaimer{font-size:.7rem;text-align:center;margin:20px 0 0;line-height:1.55;color:#718198}.account-container{max-width:900px}.account-welcome{display:flex;align-items:center;gap:18px;margin-bottom:30px}.account-avatar{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(69,214,208,.1);color:var(--cyan)}.account-welcome h1{font-size:2rem;margin:5px 0}.account-welcome p{margin:0;font-size:.87rem}.notice{padding:18px 20px;border:1px solid rgba(69,214,208,.25);border-radius:9px;background:rgba(69,214,208,.055);margin-bottom:35px}.notice strong{color:var(--cyan);font-size:.9rem}.notice p{font-size:.82rem;margin:5px 0 0}.account-container>h2{font-size:1.3rem;margin-bottom:17px}.account-products{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:28px}.account-product{position:relative;display:flex;flex-direction:column;gap:8px;padding:18px;border:1px solid var(--line);border-radius:9px;background:var(--panel);padding-right:45px}.account-product span{font-size:.7rem;color:var(--cyan)}.account-product strong{font-family:'Space Grotesk';font-size:.95rem}.account-product svg{position:absolute;right:16px;top:20px;color:var(--muted)}.account-product:hover{border-color:var(--cyan)}@media(max-width:600px){.auth-card{padding:25px 21px}.account-products{grid-template-columns:1fr}.account-welcome h1{font-size:1.65rem}}
+.auth-page,.account-page { min-height: 70vh; padding: 65px 0; background: #292929; }
+.auth-card { width: min(450px,calc(100% - 34px)); margin: auto; padding: 32px; background: #f1f1f1; color: #252525; border: 1px solid #ddd; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; color: #666; font-size: .82rem; margin-bottom: 28px; }
+.back-link:hover { color: #009fa3; }
+.auth-logo { width: 48px; height: 48px; display: grid; place-items: center; background: var(--cyan); color: #222; border-radius: 50%; margin-bottom: 20px; }
+.auth-card .eyebrow { color: #009fa3; }
+.auth-card h1 { font-size: 1.65rem; margin: 10px 0; }
+.auth-description { color: #666; font-size: .86rem; margin-bottom: 22px; }
+.auth-form { display: flex; flex-direction: column; gap: 9px; }
+.auth-form label { color: #333; font-size: .78rem; font-weight: 700; margin-top: 6px; }
+.input-wrap { height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid #ccc; background: #fff; color: #777; }
+.input-wrap:focus-within { border-color: #009fa3; }
+.input-wrap input { width: 100%; border: 0; outline: 0; color: #222; background: transparent; font-size: .84rem; }
+.auth-submit { width: 100%; margin-top: 10px; border-radius: 22px; }
+.auth-divider { display: flex; align-items: center; gap: 12px; color: #777; font-size: .72rem; margin: 21px 0; }
+.auth-divider:before,.auth-divider:after { content: ''; height: 1px; flex: 1; background: #ccc; }
+.guest-button { width: 100%; border-radius: 22px; color: #333; border-color: #bbb; }
+.guest-button:hover { color: #009fa3; border-color: #009fa3; }
+.auth-disclaimer { color: #777; font-size: .68rem; text-align: center; margin: 18px 0 0; }
+.form-error { color: #b52b2b; font-size: .78rem; margin: 0; }
+.account-container { width: min(900px,calc(100% - 38px)); margin: auto; color: #eee; }
+.account-welcome { display: flex; align-items: center; gap: 17px; margin-bottom: 27px; }
+.account-avatar { width: 55px; height: 55px; display: grid; place-items: center; color: #222; background: var(--cyan); border-radius: 50%; }
+.account-welcome h1 { font-size: 1.9rem; margin: 5px 0; }.account-welcome p { margin: 0; font-size: .85rem; }
+.notice { background: #343434; border-left: 3px solid var(--cyan); padding: 17px 19px; margin-bottom: 32px; }
+.notice strong { color: var(--cyan); font-size: .87rem; }.notice p { margin: 5px 0 0; font-size: .82rem; }
+.account-container>h2 { font-size: 1.25rem; }
+.account-products { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin: 17px 0 25px; }
+.account-product { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 17px; padding-right: 42px; border: 1px solid var(--line); background: #333; }
+.account-product span { color: var(--cyan); font-size: .7rem; }.account-product strong { font-family: 'Montserrat'; font-size: .9rem; }
+.account-product svg { position: absolute; right: 15px; top: 18px; color: var(--cyan); }.account-product:hover { border-color: var(--cyan); }
+@media(max-width:600px) { .auth-card { padding: 25px 21px; }.account-products { grid-template-columns: 1fr; } }
+.button.button-outline.guest-button {
+  width: 100%;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border: 2px solid #1e1e1e;
+  transition: all 0.25s ease;
+}
+
+.button.button-outline.guest-button:hover {
+  background-color: #2c2c2c;
+  color: #00d8e6;
+  border-color: #00d8e6;
+}

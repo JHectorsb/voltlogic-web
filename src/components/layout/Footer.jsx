@@ -3,18 +3,24 @@ import { Cpu, Mail, MapPin } from 'lucide-react'
 export default function Footer() {
   return (
     <footer className="footer" id="contacto">
-      <div className="container footer-grid">
-        <div>
-          <div className="brand footer-brand"><span className="brand-mark"><Cpu size={20} /></span><span>VOLT<span>LOGIC</span></span></div>
-          <p>Ingeniería y tecnología para convertir ideas en soluciones.</p>
+      <div className="footer-main">
+        <div className="footer-brand">
+          <div className="brand-symbol"><Cpu size={23} /></div>
+          <div><strong>VOLTLOGIC</strong><small>INGENIERÍA Y TECNOLOGÍA</small></div>
         </div>
-        <div className="footer-contact">
-          <h3>Contacto</h3>
-          <p><Mail size={16} /> Contacto próximamente</p>
-          <p><MapPin size={16} /> Morelia, Michoacán, México</p>
+        <div className="footer-message">
+          <h2>¿TIENES UN PROYECTO<br />EN MENTE?</h2>
+          <p>Contáctanos para conocer cómo podemos ayudarte.</p>
+        </div>
+        <div className="footer-info">
+          <p><Mail size={17} /> Información y cotizaciones</p>
+          <p><MapPin size={17} /> Morelia, Michoacán, México</p>
         </div>
       </div>
-      <div className="container footer-bottom">© {new Date().getFullYear()} VoltLogic S.A. de C.V. · Todos los derechos reservados.</div>
+      <div className="footer-bottom">
+        <span>© {new Date().getFullYear()} VoltLogic S.A. de C.V.</span>
+        <span>Ingeniería · Electrónica · Computación</span>
+      </div>
     </footer>
   )
 }

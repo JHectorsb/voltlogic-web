@@ -4,10 +4,13 @@ import ProductCard from '../products/ProductCard'
 export default function ProductsSection() {
   return (
     <section className="section products-section" id="soluciones">
-      <div className="container">
+      <div className="section-inner">
         <div className="section-heading">
-          <div><span className="eyebrow">LO QUE HACEMOS</span><h2>Soluciones que conectan<br /><span>ingeniería y tecnología.</span></h2></div>
-          <p>Conoce nuestras líneas de productos y servicios. Cada proyecto puede adaptarse a los requerimientos de tu organización.</p>
+          <div>
+            <span className="eyebrow">NUESTROS SERVICIOS</span>
+            <h2>¿QUÉ PODEMOS HACER<br /><span>POR TU PROYECTO?</span></h2>
+          </div>
+          <p>Conoce nuestras soluciones en ingeniería, electrónica, desarrollo web e infraestructura tecnológica.</p>
         </div>
         <div className="products-grid">
           {products.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}

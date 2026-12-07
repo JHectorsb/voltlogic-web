@@ -1,31 +1,26 @@
 # VoltLogic Web
 
-## Requisitos
-- Node.js 20 o superior
-- npm
+Proyecto frontend de VoltLogic S.A. de C.V. desarrollado con React, Vite y React Router.
 
-## Ejecutar en desarrollo
+## Ejecutar
 ```bash
 npm install
 npm run dev
 ```
-Vite mostrará la dirección local, normalmente http://localhost:5173.
 
 ## Compilar
 ```bash
 npm run build
-npm run preview
 ```
 
 ## Estructura
 - `src/components/layout`: navegación y pie de página.
-- `src/components/sections`: secciones de la página principal.
+- `src/components/sections`: portada, servicios y presentación de la empresa.
 - `src/components/products`: tarjetas del catálogo.
 - `src/context`: estado de sesión de demostración.
-- `src/data`: datos iniciales del catálogo.
-- `src/pages`: páginas principales.
+- `src/data`: datos del catálogo.
+- `src/pages`: páginas.
 - `src/styles`: hojas de estilos separadas.
 
-## Importante sobre el login
-El login actual es únicamente una maqueta funcional de frontend. No verifica contraseñas: acepta cualquier correo y contraseña no vacíos y guarda una sesión de demostración en localStorage. No debe publicarse como autenticación real. En la siguiente etapa se conectará a una API (Node.js/Express) que validará credenciales de forma segura y consultará PostgreSQL.
-    
+## Nota sobre el acceso
+El login es demostrativo y no valida credenciales. La autenticación real se implementará posteriormente mediante una API Node.js/Express y PostgreSQL. No usar esta versión como autenticación de producción.
