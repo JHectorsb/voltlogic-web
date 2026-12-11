@@ -1,0 +1,6 @@
+
+> backend@1.0.0 start
+> node src/server.js
+
+◇ injected env (0) from .env
+VoltLogic API ejecutándose en puerto 3000
