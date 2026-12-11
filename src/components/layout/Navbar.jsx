@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom'
-import { Cpu, Search, UserCircle } from 'lucide-react'
+import { Search, UserCircle } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { useState } from 'react'
+import logoVoltLogic from '../imagenes/voltlogic.webp'
 
 export default function Navbar() {
   const { user, logout } = useAuth()
@@ -9,24 +10,44 @@ export default function Navbar() {
 
   function handleSearch(event) {
     event.preventDefault()
-    if (search.trim()) {
-      document.getElementById('soluciones')?.scrollIntoView({ behavior: 'smooth' })
-      setSearch('')
+    const q = search.trim().toLowerCase()
+    if (!q) return
+
+    let targetId = 'soluciones'
+    if (q.includes('flujo') || q.includes('potencia') || q.includes('electr')) {
+      targetId = 'detalle-flujo-potencia'
+    } else if (q.includes('lm386') || q.includes('audio') || q.includes('amplif')) {
+      targetId = 'detalle-amplificador-lm386'
+    } else if (q.includes('web') || q.includes('base') || q.includes('dato') || q.includes('soft')) {
+      targetId = 'detalle-plataformas-web'
     }
+
+    document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth' })
+    setSearch('')
   }
 
   return (
     <header className="navbar">
       <div className="nav-inner">
         <Link to="/" className="brand" aria-label="VoltLogic inicio">
-          <span className="brand-symbol"><Cpu size={25} strokeWidth={2.2} /></span>
+          <img
+            src={logoVoltLogic}
+            alt="Logo VoltLogic"
+            style={{
+              width: '42px',
+              height: '42px',
+              borderRadius: '50%',
+              objectFit: 'cover'
+            }}
+          />
           <span className="brand-name">VOLTLOGIC<small>INGENIERÍA Y TECNOLOGÍA</small></span>
         </Link>
 
         <nav className="nav-links">
+          <a href="/#soluciones">Servicios</a>
+          <a href="/#proceso">Proceso</a>
           <a href="/#empresa">Empresa</a>
           <a href="/#contacto">Contacto</a>
-          <a href="/#soluciones">Servicios</a>
         </nav>
 
         <form className="nav-search" onSubmit={handleSearch}>
@@ -42,7 +63,7 @@ export default function Navbar() {
         {user ? (
           <div className="nav-user">
             <Link to="/cuenta" className="user-icon"><UserCircle size={28} /></Link>
-            <Link to="/cuenta" className="login-label">{user.name}</Link>
+            <Link to="/cuenta" className="login-label">{user.nombre || user.name}</Link>
             <button className="logout-text" onClick={logout}>Salir</button>
           </div>
         ) : (

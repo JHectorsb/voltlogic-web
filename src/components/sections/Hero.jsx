@@ -1,6 +1,5 @@
-import { ArrowRight, Activity, AudioLines, Code2, Server, Cpu } from 'lucide-react'
-import { Link } from 'react-router-dom'
-import heroImg from '../imagenes/imagen.webp';
+import { ArrowRight, Activity, AudioLines, Code2, Server } from 'lucide-react'
+import heroImg from '../imagenes/imagen.webp'
 
 export default function Hero() {
   return (
@@ -41,12 +40,13 @@ export default function Hero() {
         <div className="hero-right">
           <span className="right-overline">NUESTRA ESPECIALIDAD</span>
           <h2>IMPULSAMOS<br />TUS PROYECTOS<br />CON <span>INGENIO.</span></h2>
-          <Link to="/#soluciones" className="large-arrow" aria-label="Ver servicios"><ArrowRight size={76} strokeWidth={1.25} /></Link>
+          <a href="#soluciones" className="large-arrow" aria-label="Ver servicios">
+            <ArrowRight size={76} strokeWidth={1.25} />
+          </a>
           <div className="specialties">
-            <div><Activity /><span>Eléctrica</span></div>
-            <div><AudioLines /><span>Electrónica</span></div>
-            <div><Code2 /><span>Software</span></div>
-            <div><Server /><span>Servidores</span></div>
+            <a href="#detalle-flujo-potencia"><Activity /><span>Eléctrica</span></a>
+            <a href="#detalle-amplificador-lm386"><AudioLines /><span>Electrónica</span></a>
+            <a href="#detalle-plataformas-web"><Code2 /><span>Software</span></a>
           </div>
           <div className="right-rule" />
           <p>Una sola empresa, distintas áreas de conocimiento y soluciones pensadas para cada necesidad.</p>

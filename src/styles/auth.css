@@ -43,3 +43,155 @@
   color: #00d8e6;
   border-color: #00d8e6;
 }
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: #e2e2e2;
+  padding: 4px;
+  border-radius: 22px;
+  margin-bottom: 18px;
+}
+
+.auth-tabs button {
+  border: 0;
+  background: transparent;
+  padding: 8px 12px;
+  border-radius: 18px;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #555;
+  transition: .2s;
+}
+
+.auth-tabs button.active {
+  background: #222;
+  color: var(--cyan);
+}
+
+.form-success {
+  color: #4ade80;
+  font-size: .82rem;
+  margin: 4px 0;
+}
+
+.request-box {
+  background: #333;
+  border: 1px solid var(--line);
+  padding: 24px;
+  margin-bottom: 32px;
+}
+
+.request-box h2 {
+  margin: 0 0 6px;
+  font-size: 1.2rem;
+}
+
+.request-box > p {
+  margin: 0 0 18px;
+  font-size: .84rem;
+}
+
+.request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.request-form label {
+  font-size: .78rem;
+  font-weight: 700;
+  color: #ddd;
+}
+
+.request-form select,
+.request-form textarea {
+  width: 100%;
+  background: #242424;
+  border: 1px solid var(--line);
+  color: #f2f2f2;
+  padding: 11px 13px;
+  font-family: inherit;
+  font-size: .85rem;
+  outline: none;
+}
+
+.request-form select:focus,
+.request-form textarea:focus {
+  border-color: var(--cyan);
+}
+
+.request-form button {
+  align-self: flex-start;
+  margin-top: 6px;
+}
+
+.requests-history h2 {
+  font-size: 1.2rem;
+  margin-bottom: 16px;
+}
+
+.requests-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.request-item {
+  background: #333;
+  border: 1px solid var(--line);
+  padding: 18px 20px;
+}
+
+.request-item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.request-client {
+  margin: 4px 0 0;
+  font-size: .8rem;
+  color: #ccc;
+}
+
+.request-msg {
+  margin: 12px 0;
+  color: #eee;
+  font-size: .88rem;
+  white-space: pre-wrap;
+}
+
+.request-item-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+  color: #999;
+  font-size: .75rem;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 14px;
+  font-size: .72rem;
+  font-weight: 700;
+}
+
+.status-pendiente { background: rgba(250, 204, 21, .16); color: #facc15; }
+.status-en_revision { background: rgba(0, 216, 220, .16); color: var(--cyan); }
+.status-atendida { background: rgba(74, 222, 128, .16); color: #4ade80; }
+.status-cancelada { background: rgba(248, 113, 113, .16); color: #f87171; }
+
+.status-select {
+  background: #242424;
+  color: #eee;
+  border: 1px solid var(--line);
+  padding: 5px 9px;
+  font-size: .76rem;
+}

@@ -1,0 +1,668 @@
+﻿=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\components\layout\Footer.jsx ===
+import { Cpu, Mail, MapPin } from 'lucide-react'
+
+export default function Footer() {
+  return (
+    <footer className="footer" id="contacto">
+      <div className="footer-main">
+        <div className="footer-brand">
+          <div className="brand-symbol"><Cpu size={23} /></div>
+          <div><strong>VOLTLOGIC</strong><small>INGENIERÃA Y TECNOLOGÃA</small></div>
+        </div>
+        <div className="footer-message">
+          <h2>Â¿TIENES UN PROYECTO<br />EN MENTE?</h2>
+          <p>ContÃ¡ctanos para conocer cÃ³mo podemos ayudarte.</p>
+        </div>
+        <div className="footer-info">
+          <p><Mail size={17} /> InformaciÃ³n y cotizaciones</p>
+          <p><MapPin size={17} /> Morelia, MichoacÃ¡n, MÃ©xico</p>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <span>Â© {new Date().getFullYear()} VoltLogic S.A. de C.V.</span>
+        <span>IngenierÃ­a Â· ElectrÃ³nica Â· ComputaciÃ³n</span>
+      </div>
+    </footer>
+  )
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\components\layout\Navbar.jsx ===
+import { Link } from 'react-router-dom'
+import { Cpu, Search, UserCircle } from 'lucide-react'
+import { useAuth } from '../../context/AuthContext'
+import { useState } from 'react'
+
+export default function Navbar() {
+  const { user, logout } = useAuth()
+  const [search, setSearch] = useState('')
+
+  function handleSearch(event) {
+    event.preventDefault()
+    if (search.trim()) {
+      document.getElementById('soluciones')?.scrollIntoView({ behavior: 'smooth' })
+      setSearch('')
+    }
+  }
+
+  return (
+    <header className="navbar">
+      <div className="nav-inner">
+        <Link to="/" className="brand" aria-label="VoltLogic inicio">
+          <span className="brand-symbol"><Cpu size={25} strokeWidth={2.2} /></span>
+          <span className="brand-name">VOLTLOGIC<small>INGENIERÃA Y TECNOLOGÃA</small></span>
+        </Link>
+
+        <nav className="nav-links">
+          <a href="/#empresa">Empresa</a>
+          <a href="/#contacto">Contacto</a>
+          <a href="/#soluciones">Servicios</a>
+        </nav>
+
+        <form className="nav-search" onSubmit={handleSearch}>
+          <input
+            aria-label="Buscar servicios"
+            placeholder="Buscar..."
+            value={search}
+            onChange={event => setSearch(event.target.value)}
+          />
+          <button type="submit" aria-label="Buscar"><Search size={19} /></button>
+        </form>
+
+        {user ? (
+          <div className="nav-user">
+            <Link to="/cuenta" className="user-icon"><UserCircle size={28} /></Link>
+            <Link to="/cuenta" className="login-label">{user.name}</Link>
+            <button className="logout-text" onClick={logout}>Salir</button>
+          </div>
+        ) : (
+          <Link to="/login" className="nav-user">
+            <span className="user-icon"><UserCircle size={28} /></span>
+            <span className="login-label">Iniciar sesiÃ³n</span>
+          </Link>
+        )}
+      </div>
+    </header>
+  )
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\components\products\ProductCard.jsx ===
+import { Activity, Volume2, Database, Server, ArrowUpRight } from 'lucide-react'
+
+const icons = { activity: Activity, volume: Volume2, database: Database, server: Server }
+
+export default function ProductCard({ product, index }) {
+  const Icon = icons[product.icon]
+  return (
+    <article className="product-card">
+      <div className="product-card-head">
+        <span className="product-icon"><Icon size={25} /></span>
+        <span className="product-index">0{index + 1}</span>
+      </div>
+      <span className="product-category">{product.category}</span>
+      <h3>{product.title}</h3>
+      <p>{product.description}</p>
+      <ul>
+        {product.features.map(feature => <li key={feature}>{feature}</li>)}
+      </ul>
+      <div className="product-card-foot">
+        <div><strong>{product.price}</strong><small>{product.priceNote}</small></div>
+        <a href="#contacto" aria-label={`Solicitar informaciÃ³n de ${product.title}`}><ArrowUpRight size={20} /></a>
+      </div>
+    </article>
+  )
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\components\sections\AboutSection.jsx ===
+import { Lightbulb, Network, Wrench } from 'lucide-react'
+
+const values = [
+  { icon: Lightbulb, title: 'Ideas que se desarrollan', text: 'Convertimos necesidades en propuestas tÃ©cnicas y funcionales.' },
+  { icon: Network, title: 'Conocimiento integrado', text: 'Unimos distintas Ã¡reas de ingenierÃ­a para resolver problemas.' },
+  { icon: Wrench, title: 'Soluciones prÃ¡cticas', text: 'Trabajamos con herramientas y tecnologÃ­as aplicadas a cada proyecto.' }
+]
+
+export default function AboutSection() {
+  return (
+    <section className="section about-section" id="empresa">
+      <div className="about-inner">
+        <div className="about-title">
+          <span className="eyebrow">QUIÃ‰NES SOMOS</span>
+          <h2>INGENIERÃA CON<br /><span>VISIÃ“N INTEGRAL.</span></h2>
+        </div>
+        <div className="about-copy">
+          <p>VoltLogic S.A. de C.V. es una empresa enfocada en ofrecer productos y servicios que combinan ingenierÃ­a elÃ©ctrica, electrÃ³nica y computaciÃ³n.</p>
+          <p>Nuestro objetivo es desarrollar alternativas Ãºtiles para estudiantes, profesionales, negocios y organizaciones que buscan soluciones tecnolÃ³gicas.</p>
+        </div>
+        <div className="values-grid">
+          {values.map(({ icon: Icon, title, text }, i) => (
+            <div className="value-item" key={title}>
+              <span className="value-number">0{i + 1}</span>
+              <Icon size={25} />
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\components\sections\Hero.jsx ===
+import { ArrowRight, Activity, AudioLines, Code2, Server, Cpu } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import heroImg from '../imagenes/imagen.webp';
+
+export default function Hero() {
+  return (
+    <section className="hero">
+      <div className="hero-layout">
+        <div className="hero-left">
+          <span className="hero-kicker">SOLUCIONES DE INGENIERÃA</span>
+          <h1>TECNOLOGÃA<br />QUE CONECTA<br /><span>IDEAS.</span></h1>
+          <div className="short-line" />
+          <p>
+            En VoltLogic desarrollamos soluciones de ingenierÃ­a elÃ©ctrica,
+            electrÃ³nica y computaciÃ³n para llevar tus proyectos a otro nivel.
+          </p>
+          <a href="#soluciones" className="hero-button">CONOCE NUESTROS SERVICIOS</a>
+          <div className="hero-social">
+            <span>VOLTLOGIC S.A. DE C.V.</span>
+            <small>Morelia, MichoacÃ¡n Â· MÃ©xico</small>
+          </div>
+        </div>
+
+        <div className="hero-center">
+          <img
+            src={heroImg}
+            alt="VoltLogic IngenierÃ­a y TecnologÃ­a"
+            className="hero-center-img"
+            style={{
+              width: '100%',
+              maxWidth: '440px',
+              height: 'auto',
+              borderRadius: '18px',
+              boxShadow: '0 10px 30px rgba(0, 0, 0, 0.45)',
+              objectFit: 'contain'
+            }}
+          />
+          <span className="center-caption">INGENIERÃA Â· INNOVACIÃ“N Â· DESARROLLO</span>
+        </div>
+
+        <div className="hero-right">
+          <span className="right-overline">NUESTRA ESPECIALIDAD</span>
+          <h2>IMPULSAMOS<br />TUS PROYECTOS<br />CON <span>INGENIO.</span></h2>
+          <Link to="/#soluciones" className="large-arrow" aria-label="Ver servicios"><ArrowRight size={76} strokeWidth={1.25} /></Link>
+          <div className="specialties">
+            <div><Activity /><span>ElÃ©ctrica</span></div>
+            <div><AudioLines /><span>ElectrÃ³nica</span></div>
+            <div><Code2 /><span>Software</span></div>
+            <div><Server /><span>Servidores</span></div>
+          </div>
+          <div className="right-rule" />
+          <p>Una sola empresa, distintas Ã¡reas de conocimiento y soluciones pensadas para cada necesidad.</p>
+        </div>
+      </div>
+    </section>
+  )
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\components\sections\ProductsSection.jsx ===
+import { products } from '../../data/products'
+import ProductCard from '../products/ProductCard'
+
+export default function ProductsSection() {
+  return (
+    <section className="section products-section" id="soluciones">
+      <div className="section-inner">
+        <div className="section-heading">
+          <div>
+            <span className="eyebrow">NUESTROS SERVICIOS</span>
+            <h2>Â¿QUÃ‰ PODEMOS HACER<br /><span>POR TU PROYECTO?</span></h2>
+          </div>
+          <p>Conoce nuestras soluciones en ingenierÃ­a, electrÃ³nica, desarrollo web e infraestructura tecnolÃ³gica.</p>
+        </div>
+        <div className="products-grid">
+          {products.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
+        </div>
+      </div>
+    </section>
+  )
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\context\AuthContext.jsx ===
+import { createContext, useContext, useEffect, useState } from 'react'
+
+const AuthContext = createContext(null)
+
+export function AuthProvider({ children }) {
+  const [user, setUser] = useState(() => {
+    try { return JSON.parse(localStorage.getItem('voltlogic-session')) } catch { return null }
+  })
+
+  useEffect(() => {
+    if (user) localStorage.setItem('voltlogic-session', JSON.stringify(user))
+    else localStorage.removeItem('voltlogic-session')
+  }, [user])
+
+  // SesiÃ³n de demostraciÃ³n. La autenticaciÃ³n real se implementarÃ¡ mediante la API.
+  const login = (email) => setUser({ name: email.split('@')[0], email, role: 'usuario' })
+  const continueAsGuest = () => setUser({ name: 'Invitado', email: null, role: 'invitado' })
+  const logout = () => setUser(null)
+
+  return <AuthContext.Provider value={{ user, login, continueAsGuest, logout }}>{children}</AuthContext.Provider>
+}
+
+export function useAuth() {
+  const context = useContext(AuthContext)
+  if (!context) throw new Error('useAuth debe utilizarse dentro de AuthProvider')
+  return context
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\data\products.js ===
+export const products = [
+  {
+    id: 'flujo-potencia',
+    category: 'IngenierÃ­a elÃ©ctrica',
+    title: 'Estudio de flujo de potencia',
+    description: 'AnÃ¡lisis de sistemas elÃ©ctricos para evaluar el comportamiento de la red y sus condiciones de operaciÃ³n.',
+    price: '$15,000 MXN',
+    priceNote: 'Precio de referencia del presupuesto',
+    icon: 'activity',
+    features: ['AnÃ¡lisis de flujo de potencia', 'EvaluaciÃ³n de variables elÃ©ctricas', 'Entrega de resultados del estudio']
+  },
+  {
+    id: 'amplificador-lm386',
+    category: 'IngenierÃ­a electrÃ³nica',
+    title: 'Amplificador de audio LM386',
+    description: 'SoluciÃ³n de amplificaciÃ³n de audio basada en el circuito integrado LM386.',
+    price: '$2,500 MXN',
+    priceNote: 'Precio de referencia del presupuesto',
+    icon: 'volume',
+    features: ['DiseÃ±o electrÃ³nico', 'Etapa de amplificaciÃ³n LM386', 'Producto de ingenierÃ­a electrÃ³nica']
+  },
+  {
+    id: 'plataformas-web',
+    category: 'IngenierÃ­a en computaciÃ³n',
+    title: 'Plataformas web y bases de datos',
+    description: 'Desarrollo de plataformas web acompaÃ±adas de una base de datos para organizar y consultar informaciÃ³n.',
+    price: '$15,000 MXN',
+    priceNote: 'Precio de referencia del presupuesto',
+    icon: 'database',
+    features: ['Desarrollo de interfaz web', 'DiseÃ±o e integraciÃ³n de base de datos', 'SoluciÃ³n adaptable a cada proyecto']
+  },
+  {
+    id: 'renta-servidores',
+    category: 'Infraestructura y servicios',
+    title: 'Renta de servidores',
+    description: 'Servicio de alojamiento e infraestructura para proyectos, aplicaciones y plataformas.',
+    price: 'Cotizar',
+    priceNote: 'Planes y disponibilidad por definir',
+    icon: 'server',
+    features: ['Recursos segÃºn las necesidades del proyecto', 'Alojamiento de aplicaciones', 'AtenciÃ³n mediante solicitud de cotizaciÃ³n']
+  }
+]
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\pages\Account.jsx ===
+import { Link } from 'react-router-dom'
+import { ArrowUpRight, LogOut, UserRound } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
+import { products } from '../data/products'
+
+export default function Account() {
+  const { user, logout } = useAuth()
+  return (
+    <section className="account-page">
+      <div className="container account-container">
+        <div className="account-welcome">
+          <span className="account-avatar"><UserRound size={26} /></span>
+          <div><span className="eyebrow">ÃREA DE CLIENTES</span><h1>Hola, {user.name}</h1><p>{user.role === 'invitado' ? 'EstÃ¡s navegando con una sesiÃ³n de invitado.' : 'Has iniciado una sesiÃ³n de demostraciÃ³n.'}</p></div>
+        </div>
+        <div className="notice"><strong>SesiÃ³n de demostraciÃ³n</strong><p>Por ahora esta sesiÃ³n se guarda localmente en este navegador. La autenticaciÃ³n segura y los datos de cuenta se implementarÃ¡n con PostgreSQL y una API.</p></div>
+        <h2>Explora nuestras soluciones</h2>
+        <div className="account-products">{products.map(p => <Link to="/#soluciones" className="account-product" key={p.id}><span>{p.category}</span><strong>{p.title}</strong><ArrowUpRight size={18} /></Link>)}</div>
+        <button className="button button-outline" onClick={logout}><LogOut size={16} /> Cerrar sesiÃ³n</button>
+      </div>
+    </section>
+  )
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\pages\Home.jsx ===
+import Hero from '../components/sections/Hero'
+import ProductsSection from '../components/sections/ProductsSection'
+import AboutSection from '../components/sections/AboutSection'
+
+export default function Home() {
+  return <><Hero /><ProductsSection /><AboutSection /></>
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\pages\Login.jsx ===
+import { useState } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { ArrowLeft, LockKeyhole, Mail, UserRound } from 'lucide-react'
+import { useAuth } from '../context/AuthContext'
+import '../styles/auth.css'
+
+export default function Login() {
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
+  const [error, setError] = useState('')
+  const { login, continueAsGuest } = useAuth()
+  const navigate = useNavigate()
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    if (!email.trim() || !password.trim()) {
+      setError('Ingresa tu correo y contraseÃ±a para continuar.')
+      return
+    }
+    // Acceso temporal de demostraciÃ³n: no valida credenciales ni es seguro para producciÃ³n.
+    login(email.trim())
+    navigate('/cuenta')
+  }
+
+  function handleGuest() {
+    continueAsGuest()
+    navigate('/cuenta')
+  }
+
+  return (
+    <section className="auth-page">
+      <div className="auth-card">
+        <Link to="/" className="back-link"><ArrowLeft size={16} /> Volver al inicio</Link>
+        <div className="auth-logo"><LockKeyhole size={24} /></div>
+        <span className="eyebrow">ÃREA DE CLIENTES</span>
+        <h1>Bienvenido a VoltLogic</h1>
+        <p className="auth-description">Inicia sesiÃ³n para acceder a tu cuenta o continÃºa como invitado para explorar.</p>
+        <form onSubmit={handleSubmit} className="auth-form">
+          <label>Correo electrÃ³nico</label>
+          <div className="input-wrap"><Mail size={17} /><input type="email" value={email} onChange={e => setEmail(e.target.value)} placeholder="nombre@correo.com" /></div>
+          <label>ContraseÃ±a</label>
+          <div className="input-wrap"><LockKeyhole size={17} /><input type="password" value={password} onChange={e => setPassword(e.target.value)} placeholder="Tu contraseÃ±a" /></div>
+          {error && <p className="form-error">{error}</p>}
+          <button className="button button-primary auth-submit" type="submit">Iniciar sesiÃ³n</button>
+        </form>
+        <div className="auth-divider"><span>o tambiÃ©n puedes</span></div>
+        <button className="button button-outline guest-button" onClick={handleGuest}><UserRound size={17} /> Continuar como invitado</button>
+        <p className="auth-disclaimer">Acceso de demostraciÃ³n. La validaciÃ³n real de usuarios se conectarÃ¡ con el backend en una siguiente etapa.</p>
+      </div>
+    </section>
+  )
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\styles\auth.css ===
+.auth-page,.account-page { min-height: 70vh; padding: 65px 0; background: #292929; }
+.auth-card { width: min(450px,calc(100% - 34px)); margin: auto; padding: 32px; background: #f1f1f1; color: #252525; border: 1px solid #ddd; }
+.back-link { display: inline-flex; align-items: center; gap: 8px; color: #666; font-size: .82rem; margin-bottom: 28px; }
+.back-link:hover { color: #009fa3; }
+.auth-logo { width: 48px; height: 48px; display: grid; place-items: center; background: var(--cyan); color: #222; border-radius: 50%; margin-bottom: 20px; }
+.auth-card .eyebrow { color: #009fa3; }
+.auth-card h1 { font-size: 1.65rem; margin: 10px 0; }
+.auth-description { color: #666; font-size: .86rem; margin-bottom: 22px; }
+.auth-form { display: flex; flex-direction: column; gap: 9px; }
+.auth-form label { color: #333; font-size: .78rem; font-weight: 700; margin-top: 6px; }
+.input-wrap { height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 12px; border: 1px solid #ccc; background: #fff; color: #777; }
+.input-wrap:focus-within { border-color: #009fa3; }
+.input-wrap input { width: 100%; border: 0; outline: 0; color: #222; background: transparent; font-size: .84rem; }
+.auth-submit { width: 100%; margin-top: 10px; border-radius: 22px; }
+.auth-divider { display: flex; align-items: center; gap: 12px; color: #777; font-size: .72rem; margin: 21px 0; }
+.auth-divider:before,.auth-divider:after { content: ''; height: 1px; flex: 1; background: #ccc; }
+.guest-button { width: 100%; border-radius: 22px; color: #333; border-color: #bbb; }
+.guest-button:hover { color: #009fa3; border-color: #009fa3; }
+.auth-disclaimer { color: #777; font-size: .68rem; text-align: center; margin: 18px 0 0; }
+.form-error { color: #b52b2b; font-size: .78rem; margin: 0; }
+.account-container { width: min(900px,calc(100% - 38px)); margin: auto; color: #eee; }
+.account-welcome { display: flex; align-items: center; gap: 17px; margin-bottom: 27px; }
+.account-avatar { width: 55px; height: 55px; display: grid; place-items: center; color: #222; background: var(--cyan); border-radius: 50%; }
+.account-welcome h1 { font-size: 1.9rem; margin: 5px 0; }.account-welcome p { margin: 0; font-size: .85rem; }
+.notice { background: #343434; border-left: 3px solid var(--cyan); padding: 17px 19px; margin-bottom: 32px; }
+.notice strong { color: var(--cyan); font-size: .87rem; }.notice p { margin: 5px 0 0; font-size: .82rem; }
+.account-container>h2 { font-size: 1.25rem; }
+.account-products { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; margin: 17px 0 25px; }
+.account-product { position: relative; display: flex; flex-direction: column; gap: 7px; padding: 17px; padding-right: 42px; border: 1px solid var(--line); background: #333; }
+.account-product span { color: var(--cyan); font-size: .7rem; }.account-product strong { font-family: 'Montserrat'; font-size: .9rem; }
+.account-product svg { position: absolute; right: 15px; top: 18px; color: var(--cyan); }.account-product:hover { border-color: var(--cyan); }
+@media(max-width:600px) { .auth-card { padding: 25px 21px; }.account-products { grid-template-columns: 1fr; } }
+.button.button-outline.guest-button {
+  width: 100%;
+  background-color: #1e1e1e;
+  color: #ffffff;
+  border: 2px solid #1e1e1e;
+  transition: all 0.25s ease;
+}
+
+.button.button-outline.guest-button:hover {
+  background-color: #2c2c2c;
+  color: #00d8e6;
+  border-color: #00d8e6;
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\styles\global.css ===
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@300;400;500;700&display=swap');
+
+:root {
+  font-family: 'Roboto', Arial, sans-serif;
+  color: #f2f2f2;
+  background: #252525;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --bg: #252525;
+  --panel: #303030;
+  --panel-soft: #383838;
+  --text: #f2f2f2;
+  --muted: #b8b8b8;
+  --cyan: #00d8dc;
+  --line: rgba(255,255,255,.18);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 86px; }
+body { margin: 0; min-width: 320px; background: var(--bg); }
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+::selection { background: var(--cyan); color: #171717; }
+.container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+h1,h2,h3,.brand { font-family: 'Montserrat', Arial, sans-serif; }
+p { color: var(--muted); line-height: 1.7; }
+.eyebrow { color: var(--cyan); font-size: .72rem; font-weight: 700; letter-spacing: .15em; }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; padding: 12px 17px; border: 1px solid transparent; font-size: .86rem; font-weight: 700; transition: .2s; }
+.button-primary { background: var(--cyan); color: #171717; }
+.button-primary:hover { background: #fff; }
+.button-outline { border-color: var(--line); color: var(--text); background: transparent; }
+.button-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+.section { padding: 88px 0; }
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\styles\layout.css ===
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+.navbar { height: 82px; background: #202020; border-bottom: 1px solid rgba(255,255,255,.08); position: sticky; top: 0; z-index: 20; }
+.nav-inner { width: min(1320px, calc(100% - 56px)); height: 100%; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.brand { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.brand-symbol { width: 42px; height: 42px; display: grid; place-items: center; color: #171717; background: var(--cyan); border-radius: 50%; }
+.brand-name { font-size: 1.02rem; font-weight: 800; letter-spacing: .04em; }
+.brand-name small { display: block; font: 500 .48rem 'Roboto',sans-serif; letter-spacing: .17em; color: #aaa; margin-top: 4px; }
+.nav-links { display: flex; align-items: center; gap: 34px; white-space: nowrap; }
+.nav-links a,.login-label { font-size: .86rem; font-weight: 500; color: #eee; }
+.nav-links a:hover,.login-label:hover { color: var(--cyan); }
+.nav-search { height: 39px; width: min(280px, 22vw); display: flex; align-items: center; background: #ededed; border-radius: 22px; padding: 0 8px 0 16px; }
+.nav-search input { width: 100%; border: 0; outline: 0; background: transparent; color: #252525; font-size: .8rem; }
+.nav-search input::placeholder { color: #888; }
+.nav-search button { border: 0; background: transparent; color: #252525; display: grid; place-items: center; }
+.nav-user { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+.user-icon { color: var(--cyan); display: flex; }
+.logout-text { border: 0; background: transparent; color: #aaa; font-size: .75rem; }
+.logout-text:hover { color: var(--cyan); }
+.hero { background: #292929; min-height: 660px; display: flex; align-items: center; }
+.hero-layout { width: min(1240px, calc(100% - 64px)); margin: 0 auto; display: grid; grid-template-columns: 1fr 1.08fr 1fr; align-items: center; gap: 22px; padding: 55px 0 48px; }
+.hero-left { padding: 10px 0; }
+.hero-kicker,.right-overline { color: var(--cyan); font-size: .7rem; font-weight: 700; letter-spacing: .16em; }
+.hero-left h1 { font-size: clamp(2.6rem,4.1vw,4.4rem); line-height: 1.13; letter-spacing: -.055em; margin: 20px 0 17px; font-weight: 800; }
+.hero-left h1 span,.hero-right h2 span,.section-heading h2 span,.about-title h2 span { color: var(--cyan); }
+.short-line { height: 1px; width: 100%; background: var(--cyan); opacity: .65; margin: 20px 0; }
+.hero-left>p { font-size: .9rem; max-width: 340px; margin: 0 0 23px; color: #c4c4c4; }
+.hero-button { display: inline-block; padding: 12px 23px; border-radius: 24px; background: #f0f0f0; color: #222; font-size: .72rem; font-weight: 700; letter-spacing: .04em; }
+.hero-button:hover { background: var(--cyan); }
+.hero-social { display: flex; flex-direction: column; gap: 6px; margin-top: 47px; color: #eee; font-size: .75rem; letter-spacing: .07em; }
+.hero-social small { color: #929292; font-size: .72rem; letter-spacing: 0; }
+.hero-center { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.cyan-disc { width: min(100%, 390px); aspect-ratio: 1; border-radius: 50%; background: var(--cyan); display: grid; place-items: center; position: relative; overflow: hidden; }
+.circuit-art { width: 78%; height: 78%; position: relative; border: 1px solid rgba(25,25,25,.4); border-radius: 50%; display: grid; place-items: center; }
+.circuit-ring { position: absolute; border: 1px solid rgba(20,20,20,.38); border-radius: 50%; }
+.ring-one { width: 78%; height: 78%; }
+.ring-two { width: 56%; height: 56%; border-style: dashed; }
+.circuit-core { width: 42%; height: 42%; display: grid; place-items: center; color: #202020; border: 2px solid #202020; border-radius: 50%; }
+.circuit-dot { width: 12px; height: 12px; position: absolute; border-radius: 50%; background: #202020; border: 3px solid var(--cyan); }
+.dot-one { top: 10%; left: 47%; }.dot-two { right: 8%; top: 47%; }.dot-three { bottom: 10%; left: 47%; }.dot-four { left: 8%; top: 47%; }
+.circuit-line { position: absolute; width: 20%; height: 1px; background: #202020; }
+.line-one { top: 24%; right: 8%; transform: rotate(35deg); }.line-two { bottom: 24%; left: 8%; transform: rotate(35deg); }
+.center-caption { color: #aaa; font-size: .58rem; letter-spacing: .19em; text-align: center; }
+.hero-right { padding-left: 12px; }
+.hero-right h2 { font-size: clamp(1.8rem,2.7vw,2.8rem); line-height: 1.35; letter-spacing: -.04em; font-weight: 500; margin: 17px 0 0; }
+.large-arrow { color: #f0f0f0; display: flex; justify-content: flex-end; margin: 5px 0 8px; transition: .2s; }
+.large-arrow:hover { color: var(--cyan); transform: translateX(7px); }
+.specialties { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-top: 4px; }
+.specialties div { display: flex; flex-direction: column; align-items: center; gap: 7px; color: var(--cyan); }
+.specialties svg { width: 21px; height: 21px; }
+.specialties span { color: #aaa; font-size: .62rem; }
+.right-rule { height: 1px; background: var(--cyan); opacity: .65; margin: 24px 0 17px; }
+.hero-right>p { font-size: .78rem; margin: 0; max-width: 330px; }
+.products-section { background: #f0f0f0; color: #242424; }
+.section-inner,.about-inner { width: min(1180px, calc(100% - 48px)); margin: auto; }
+.section-heading { display: flex; justify-content: space-between; align-items: end; gap: 35px; margin-bottom: 38px; }
+.section-heading .eyebrow,.about-title .eyebrow { color: #009fa3; }
+.section-heading h2,.about-title h2 { font-size: clamp(2rem,3.3vw,3.1rem); line-height: 1.18; letter-spacing: -.045em; margin: 13px 0 0; color: #252525; }
+.section-heading h2 span,.about-title h2 span { color: #009fa3; }
+.section-heading>p { max-width: 370px; margin: 0 0 4px; color: #666; font-size: .9rem; }
+.products-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 15px; }
+.product-card { padding: 22px 19px 18px; min-height: 370px; display: flex; flex-direction: column; background: #fff; border: 1px solid #d7d7d7; }
+.product-card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; }
+.product-icon { color: #009fa3; }
+.product-index { font-size: .75rem; color: #aaa; font-weight: 700; }
+.product-category { color: #009fa3; text-transform: uppercase; font-size: .62rem; font-weight: 700; letter-spacing: .1em; }
+.product-card h3 { color: #262626; font-size: 1.08rem; line-height: 1.35; margin: 9px 0; }
+.product-card>p { color: #6b6b6b; font-size: .8rem; line-height: 1.6; margin: 0 0 13px; }
+.product-card ul { list-style: none; padding: 0; margin: 0 0 18px; }
+.product-card li { position: relative; padding: 5px 0 5px 13px; color: #555; font-size: .73rem; }
+.product-card li:before { content: 'â€”'; position: absolute; left: 0; color: #009fa3; }
+.product-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 15px; border-top: 1px solid #e3e3e3; }
+.product-card-foot strong { display: block; color: #242424; font-family: 'Montserrat'; font-size: .95rem; }
+.product-card-foot small { display: block; color: #888; font-size: .62rem; margin-top: 5px; }
+.product-card-foot>a { width: 36px; height: 36px; display: grid; place-items: center; color: #222; border: 1px solid #ccc; border-radius: 50%; }
+.product-card-foot>a:hover { background: var(--cyan); border-color: var(--cyan); }
+.about-section { background: #292929; }
+.about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 70px; }
+.about-title h2 { color: #f1f1f1; }
+.about-copy { align-self: end; }
+.about-copy p { font-size: .88rem; margin: 0 0 12px; }
+.values-grid { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-top: 34px; padding-top: 27px; border-top: 1px solid var(--line); }
+.value-item { position: relative; padding-right: 15px; }
+.value-item>svg { color: var(--cyan); margin-top: 18px; }
+.value-number { color: #707070; font-family: 'Montserrat'; font-size: .72rem; }
+.value-item h3 { color: #eee; font-size: 1rem; margin: 13px 0 5px; }
+.value-item p { font-size: .8rem; margin: 0; max-width: 300px; }
+.footer { background: #1e1e1e; padding: 45px max(24px, calc((100% - 1180px)/2)) 18px; }
+.footer-main { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: center; gap: 25px; padding-bottom: 35px; }
+.footer-brand { display: flex; align-items: center; gap: 11px; }
+.footer-brand strong { display: block; font-family: 'Montserrat'; letter-spacing: .07em; }
+.footer-brand small { display: block; color: #999; font-size: .52rem; letter-spacing: .12em; margin-top: 4px; }
+.footer-message h2 { font-size: 1.5rem; line-height: 1.25; margin: 0; }
+.footer-message p,.footer-info p { color: #aaa; font-size: .76rem; }
+.footer-info p { display: flex; align-items: center; gap: 9px; }
+.footer-info svg { color: var(--cyan); }
+.footer-bottom { display: flex; justify-content: space-between; gap: 15px; padding-top: 17px; border-top: 1px solid var(--line); color: #777; font-size: .68rem; }
+@media(max-width:1000px) {
+  .nav-inner { gap: 16px; }.nav-links { gap: 18px; }.nav-search { width: 180px; }
+  .hero-layout { grid-template-columns: 1fr 1fr; }.hero-center { grid-column: 2; grid-row: 1 / span 2; }.hero-right { padding-left: 0; }
+  .products-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media(max-width:680px) {
+  .navbar { height: auto; min-height: 72px; }.nav-inner { width: calc(100% - 30px); flex-wrap: wrap; padding: 12px 0; gap: 12px; }
+  .brand-name { font-size: .9rem; }.brand-symbol { width: 36px; height: 36px; }
+  .nav-links { order: 3; width: 100%; justify-content: space-around; gap: 8px; padding: 7px 0 2px; }
+  .nav-links a { font-size: .76rem; }.nav-search { display: none; }.login-label { font-size: .75rem; }
+  .hero { min-height: 0; }.hero-layout { width: calc(100% - 38px); display: flex; flex-direction: column; align-items: stretch; padding: 48px 0; gap: 34px; }
+  .hero-left h1 { font-size: 3.15rem; }.hero-social { margin-top: 27px; }
+  .cyan-disc { width: min(78vw,330px); }.hero-right h2 { font-size: 2.1rem; }.large-arrow { justify-content: flex-start; }
+  .section { padding: 65px 0; }.section-inner,.about-inner { width: calc(100% - 38px); }
+  .section-heading { display: block; }.section-heading>p { margin-top: 18px; }.section-heading h2,.about-title h2 { font-size: 2.2rem; }
+  .products-grid { grid-template-columns: 1fr; }.product-card { min-height: 0; }
+  .about-inner { display: block; }.about-copy { margin-top: 20px; }.values-grid { grid-template-columns: 1fr; gap: 23px; margin-top: 30px; }
+  .footer-main { grid-template-columns: 1fr; gap: 22px; }.footer-bottom { flex-direction: column; }
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\App.jsx ===
+import { Routes, Route, Navigate } from 'react-router-dom'
+import { useAuth } from './context/AuthContext'
+import Navbar from './components/layout/Navbar'
+import Footer from './components/layout/Footer'
+import Home from './pages/Home'
+import Login from './pages/Login'
+import Account from './pages/Account'
+import './styles/layout.css'
+
+export default function App() {
+  const { user } = useAuth()
+
+  return (
+    <div className="app-shell">
+      <Navbar />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/login" element={user ? <Navigate to="/cuenta" replace /> : <Login />} />
+          <Route path="/cuenta" element={user ? <Account /> : <Navigate to="/login" replace />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+      <Footer />
+    </div>
+  )
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\src\main.jsx ===
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import { AuthProvider } from './context/AuthContext'
+import App from './App'
+import './styles/global.css'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <BrowserRouter>
+      <AuthProvider>
+        <App />
+      </AuthProvider>
+    </BrowserRouter>
+  </React.StrictMode>
+)
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\index.html ===
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1220" />
+    <meta name="description" content="VoltLogic: soluciones de ingenierÃ­a elÃ©ctrica, electrÃ³nica, software y servidores." />
+    <title>VoltLogic | IngenierÃ­a y tecnologÃ­a</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\package.json ===
+{
+  "name": "voltlogic-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.5"
+  }
+}
+=== C:\Users\jhsb1\OneDrive\Documentos\Contabilidad\VoltLogic_React_Inicial\vite.config.js ===
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+  server: { host: '0.0.0.0' }
+})

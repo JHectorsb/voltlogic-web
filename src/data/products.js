@@ -1,6 +1,7 @@
 export const products = [
   {
     id: 'flujo-potencia',
+    slug: 'flujo-potencia',
     category: 'Ingeniería eléctrica',
     title: 'Estudio de flujo de potencia',
     description: 'Análisis de sistemas eléctricos para evaluar el comportamiento de la red y sus condiciones de operación.',
@@ -11,6 +12,7 @@ export const products = [
   },
   {
     id: 'amplificador-lm386',
+    slug: 'amplificador-lm386',
     category: 'Ingeniería electrónica',
     title: 'Amplificador de audio LM386',
     description: 'Solución de amplificación de audio basada en el circuito integrado LM386.',
@@ -21,6 +23,7 @@ export const products = [
   },
   {
     id: 'plataformas-web',
+    slug: 'plataformas-web',
     category: 'Ingeniería en computación',
     title: 'Plataformas web y bases de datos',
     description: 'Desarrollo de plataformas web acompañadas de una base de datos para organizar y consultar información.',
@@ -28,15 +31,5 @@ export const products = [
     priceNote: 'Precio de referencia del presupuesto',
     icon: 'database',
     features: ['Desarrollo de interfaz web', 'Diseño e integración de base de datos', 'Solución adaptable a cada proyecto']
-  },
-  {
-    id: 'renta-servidores',
-    category: 'Infraestructura y servicios',
-    title: 'Renta de servidores',
-    description: 'Servicio de alojamiento e infraestructura para proyectos, aplicaciones y plataformas.',
-    price: 'Cotizar',
-    priceNote: 'Planes y disponibilidad por definir',
-    icon: 'server',
-    features: ['Recursos según las necesidades del proyecto', 'Alojamiento de aplicaciones', 'Atención mediante solicitud de cotización']
   }
 ]
